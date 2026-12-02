@@ -16,7 +16,7 @@ export interface Banner {
   color?: number | null;
 }
 
-export interface Clan {
+export interface ServerTag {
   identity_guild_id?: string;
   identity_enabled?: boolean;
   tag: string;
@@ -33,7 +33,7 @@ export interface UserOutput {
   accent_color?: number | null;
   global_name?: string | null;
   banner?: Banner | null;
-  clan?: Clan | null;
+  server_tag?: ServerTag | null;
   raw: any;
 }
 
@@ -117,7 +117,7 @@ export async function getUser(
             color: json.banner_color ?? null,
           }
         : null,
-      clan: json.clan
+      server_tag: json.clan
         ? {
             identity_guild_id: json.clan.identity_guild_id,
             identity_enabled: json.clan.identity_enabled,
